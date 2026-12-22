@@ -556,3 +556,8 @@ h1, h2, .font-display { font-family: var(--font-display), Georgia, serif; font-o
 .landing-tile:hover .landing-tile-art { transform: translateY(-6px) rotate(-3deg) scale(1.06); }
 .landing-tile-art { transition: transform .25s cubic-bezier(.2,1.4,.4,1); }
 @media (prefers-reduced-motion: reduce) { .landing-float { animation: none; } .landing-tile-art { transition: none; } }
+
+/* Chinese and Japanese: no synthetic italics, break lines between phrases */
+.landing:lang(zh) .italic, .landing:lang(ja) .italic { font-style: normal; }
+.landing:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
+.landing:lang(zh) h1, .landing:lang(ja) h1 { line-height: 1.15; }

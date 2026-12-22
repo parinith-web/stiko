@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Sticker } from "stiko";
 import { type StickerCategory, type StickerDef } from "stiko/core";
@@ -53,6 +54,7 @@ function CategorySection({
   id: StickerCategory; title: string; blurb: string; tint: string | null; query: string;
   onOpen: (def: StickerDef) => void; onDownload: (id: StickerCategory) => void;
 }) {
+  const t = useT();
   const ref = useRef<HTMLElement>(null);
   const metas = useMemo(
     () => stikoCatalogMeta
@@ -77,15 +79,15 @@ function CategorySection({
     <section ref={ref} id={`cat-${id}`} className="scroll-mt-6 pt-14 first:pt-20">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h3 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h3>
-          <p className="mt-1 text-[#1b2040]/65">{blurb}</p>
+          <h3 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{t(title)}</h3>
+          <p className="mt-1 text-[#1b2040]/65">{t(blurb)}</p>
         </div>
         <button
           type="button"
           onClick={() => onDownload(id)}
           className="rounded-full border-2 border-[#1b2040] bg-white px-4 py-1.5 text-sm font-semibold transition-colors hover:bg-[#ffd84a]"
         >
-          Download {metas.length} as ZIP
+          {t("Download {n} as ZIP", { n: metas.length })}
         </button>
       </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 min-[1500px]:grid-cols-5">
@@ -97,7 +99,7 @@ function CategorySection({
                 type="button"
                 disabled={!def}
                 onClick={() => def && onOpen(def)}
-                aria-label={`Open ${m.name}`}
+                aria-label={t("Open {n}", { n: m.name })}
                 className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[1.9rem] border-2 border-transparent bg-[#f3efe4] outline-none transition-colors hover:border-[#1b2040] focus-visible:border-[#1b2040]"
               >
                 <span aria-hidden className="pointer-events-none absolute inset-2 rounded-[1.4rem] border-2 border-dashed border-[#1b2040]/10" />
@@ -121,6 +123,7 @@ function CategorySection({
 }
 
 export function StickerSheet() {
+  const t = useT();
   const [tint, setTint] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -152,13 +155,13 @@ export function StickerSheet() {
         .map((m) => getLoadedSticker(m.id))
         .filter((d): d is StickerDef => Boolean(d));
       await downloadStickerPackZip({ stickers, format: "svg", color: tint ?? undefined, paletteId: tint ? "custom" : "mix", scope });
-      show("Your pack is downloading");
+      show(t("Your pack is downloading"));
     } catch {
-      show("Could not build the pack");
+      show(t("Could not build the pack"));
     } finally {
       setBusy(false);
     }
-  }, [busy, tint, query, show]);
+  }, [busy, tint, query, show, t]);
 
   return (
     <section id="sheet" className="mx-auto max-w-[92rem] px-4 pb-10 pt-8 sm:px-6">
@@ -166,13 +169,13 @@ export function StickerSheet() {
         {/* Left: controls (pinned on desktop) */}
         <aside className="lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto lg:pr-1 [scrollbar-width:thin]">
           <p className="inline-block -rotate-2 rounded-full border-2 border-[#1b2040] bg-[#ffd84a] px-3 py-1 text-xs font-bold uppercase tracking-wider shadow-[2px_2px_0_#1b2040]">
-            The sheet
+            {t("The sheet")}
           </p>
           <h2 className="mt-4 font-display text-5xl font-semibold leading-[0.98] tracking-tight xl:text-6xl">
-            Peel one <span className="landing-highlight italic">off.</span>
+            {t("Peel one")} <span className="landing-highlight italic">{t("off.")}</span>
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-[#1b2040]/70">
-            Click any sticker to copy or download it. Pick a color to re-ink the whole sheet first.
+            {t("Click any sticker to copy or download it. Pick a color to re-ink the whole sheet first.")}
           </p>
 
           <label className="landing-shadow mt-7 flex items-center gap-2 rounded-full border-2 border-[#1b2040] bg-white px-4 py-2.5">
@@ -181,34 +184,34 @@ export function StickerSheet() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search: cat, coffee, rocket…"
-              aria-label="Search stickers"
+              placeholder={t("Search: cat, coffee, rocket…")}
+              aria-label={t("Search stickers")}
               className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-[#1b2040]/45"
             />
           </label>
 
-          <h3 className="mt-7 text-xs font-bold uppercase tracking-widest text-[#1b2040]/55">Color</h3>
-          <div role="radiogroup" aria-label="Tint color" className="mt-2.5 flex flex-wrap gap-2">
-            {TINTS.map((t) => (
+          <h3 className="mt-7 text-xs font-bold uppercase tracking-widest text-[#1b2040]/55">{t("Color")}</h3>
+          <div role="radiogroup" aria-label={t("Tint color")} className="mt-2.5 flex flex-wrap gap-2">
+            {TINTS.map((tint_) => (
               <button
-                key={t.label}
+                key={tint_.label}
                 type="button"
                 role="radio"
-                aria-checked={tint === t.value}
-                aria-label={t.label}
-                title={t.label}
-                onClick={() => setTint(t.value)}
-                className={`size-9 shrink-0 rounded-full border-2 transition-transform hover:scale-110 ${tint === t.value ? "scale-110 border-[#1b2040] ring-2 ring-[#ffd84a] ring-offset-2 ring-offset-[#fffaf1]" : "border-white"}`}
-                style={{ background: t.swatch }}
+                aria-checked={tint === tint_.value}
+                aria-label={t(tint_.label)}
+                title={t(tint_.label)}
+                onClick={() => setTint(tint_.value)}
+                className={`size-9 shrink-0 rounded-full border-2 transition-transform hover:scale-110 ${tint === tint_.value ? "scale-110 border-[#1b2040] ring-2 ring-[#ffd84a] ring-offset-2 ring-offset-[#fffaf1]" : "border-white"}`}
+                style={{ background: tint_.swatch }}
               />
             ))}
           </div>
 
-          <h3 className="mt-7 text-xs font-bold uppercase tracking-widest text-[#1b2040]/55">Categories</h3>
+          <h3 className="mt-7 text-xs font-bold uppercase tracking-widest text-[#1b2040]/55">{t("Categories")}</h3>
           <div className="mt-2.5 flex flex-wrap gap-1.5">
             {SECTIONS.map((s) => (
               <a key={s.id} href={`#cat-${s.id}`} className="rounded-full border-2 border-[#1b2040]/80 bg-white px-3 py-1 text-[13px] font-semibold transition-colors hover:bg-[#ffd84a]">
-                {s.title}
+                {t(s.title)}
               </a>
             ))}
           </div>
@@ -219,7 +222,7 @@ export function StickerSheet() {
             disabled={busy}
             className="landing-btn mt-8 w-full rounded-2xl border-2 border-[#1b2040] bg-[#ff5a45] px-5 py-3.5 text-base font-semibold text-white shadow-[4px_4px_0_#1b2040] disabled:opacity-60"
           >
-            {busy ? "Packing…" : query.trim() ? `Download ${matchCount} (ZIP)` : `Download all ${STICKER_COUNT} (ZIP)`}
+            {busy ? t("Packing…") : query.trim() ? t("Download {n} (ZIP)", { n: matchCount }) : t("Download all {n} (ZIP)", { n: STICKER_COUNT })}
           </button>
         </aside>
 
@@ -231,7 +234,7 @@ export function StickerSheet() {
               <CategorySection key={s.id} {...s} tint={tint} query={query} onOpen={setSelected} onDownload={download} />
             ))}
             {matchCount === 0 ? (
-              <p className="mt-24 pb-10 text-center text-lg text-[#1b2040]/65">No stickers match “{query}”. Try “cat”, “food” or “heart”.</p>
+              <p className="mt-24 pb-10 text-center text-lg text-[#1b2040]/65">{t("No stickers match “{q}”. Try “cat”, “food” or “heart”.", { q: query })}</p>
             ) : null}
           </div>
         </div>

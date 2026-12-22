@@ -23,8 +23,8 @@ export const siteConfig = {
   markStroke:
     "M6 22 L11 11 L16 21 L21 9 L26 19",
   url: "https://stiko.example.com",
-  repo: "your-org/stiko",
-  github: "https://github.com/your-org/stiko",
+  repo: "parinith-web/stiko",
+  github: "https://github.com/parinith-web/stiko",
   npmPackage,
   npm: `https://www.npmjs.com/package/${npmPackage}`,
   title: "Stiko · Free die-cut SVG stickers for React, Vue, Svelte & web",
@@ -37,9 +37,9 @@ export const siteConfig = {
   },
   author: {
     name: "The Stiko team",
-    url: "https://github.com/your-org/stiko",
-    github: "https://github.com/your-org",
-    x: "https://github.com/your-org/stiko",
+    url: "https://github.com/parinith-web/stiko",
+    github: "https://github.com/parinith-web",
+    x: "https://github.com/parinith-web/stiko",
   },
 } as const;
 

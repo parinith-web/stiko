@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n";
 import { useState } from "react";
 import { Dialog } from "radix-ui";
 import { Sticker } from "stiko";
@@ -49,6 +50,7 @@ export function StickerPanel({ def, related, tints, initialColor, onSelect, onCl
   onClose: () => void;
   notify: (message: string) => void;
 }) {
+  const t = useT();
   const [size, setSize] = useState(256);
   const [rotate, setRotate] = useState(0);
   const [color, setColor] = useState(initialColor);
@@ -67,9 +69,9 @@ export function StickerPanel({ def, related, tints, initialColor, onSelect, onCl
   const run = async (action: () => unknown, done: string, failed: string) => {
     try {
       await action();
-      notify(done);
+      notify(t(done));
     } catch {
-      notify(failed);
+      notify(t(failed));
     }
   };
 
@@ -80,50 +82,50 @@ export function StickerPanel({ def, related, tints, initialColor, onSelect, onCl
         <Dialog.Content aria-describedby={undefined} className="fixed inset-y-0 right-0 z-40 w-full max-w-md overflow-y-auto border-l-2 border-[#1b2040] bg-[#fffaf1] p-5 text-[#1b2040]">
           <div className="flex items-center justify-between">
             <Dialog.Title className="font-display text-2xl font-semibold">{def.name}</Dialog.Title>
-            <Dialog.Close className={BTN}>Close</Dialog.Close>
+            <Dialog.Close className={BTN}>{t("Close")}</Dialog.Close>
           </div>
 
           <div className={`relative mt-4 flex h-56 items-center justify-center overflow-hidden rounded-3xl border-2 border-[#1b2040] ${dark ? "bg-[#1b2040]" : "bg-white"}`}>
             <Sticker def={def} size={Math.min(size, 150)} rotate={rotate} color={color ?? undefined} />
-            <button type="button" onClick={() => setDark(!dark)} className={`${BTN} absolute right-3 top-3`}>{dark ? "Light" : "Dark"}</button>
+            <button type="button" onClick={() => setDark(!dark)} className={`${BTN} absolute right-3 top-3`}>{t(dark ? "Light" : "Dark")}</button>
           </div>
 
           <label className="mt-5 flex items-center gap-3 text-sm font-semibold">
-            <span className="w-14">Size</span>
+            <span className="w-14">{t("Size")}</span>
             <input type="range" min={16} max={1024} step={16} value={size} onChange={(e) => setSize(Number(e.target.value))} className="flex-1 accent-[#1b2040]" />
             <span className="w-16 text-right">{size}px</span>
           </label>
           <label className="mt-3 flex items-center gap-3 text-sm font-semibold">
-            <span className="w-14">Rotate</span>
+            <span className="w-14">{t("Rotate")}</span>
             <input type="range" min={-180} max={180} value={rotate} onChange={(e) => setRotate(Number(e.target.value))} className="flex-1 accent-[#1b2040]" />
-            <button type="button" onClick={() => setRotate(0)} title="Reset rotation" className="w-16 text-right">{rotate}°</button>
+            <button type="button" onClick={() => setRotate(0)} title={t("Reset rotation")} className="w-16 text-right">{rotate}°</button>
           </label>
 
-          <div role="radiogroup" aria-label="Color" className="mt-4 flex flex-wrap gap-2">
-            {tints.map((t) => (
-              <button key={t.label} type="button" role="radio" aria-checked={color === t.value} aria-label={t.label} title={t.label}
-                onClick={() => setColor(t.value)} style={{ background: t.swatch }}
-                className={`size-8 rounded-full border-2 ${color === t.value ? "border-[#1b2040] ring-2 ring-[#ffd84a]" : "border-white"}`} />
+          <div role="radiogroup" aria-label={t("Color")} className="mt-4 flex flex-wrap gap-2">
+            {tints.map((c) => (
+              <button key={c.label} type="button" role="radio" aria-checked={color === c.value} aria-label={t(c.label)} title={t(c.label)}
+                onClick={() => setColor(c.value)} style={{ background: c.swatch }}
+                className={`size-8 rounded-full border-2 ${color === c.value ? "border-[#1b2040] ring-2 ring-[#ffd84a]" : "border-white"}`} />
             ))}
           </div>
 
           <div className="mt-5 grid grid-cols-2 gap-2">
-            <button type="button" className={BTN} onClick={() => run(() => navigator.clipboard.writeText(svg()), "Copied SVG", "Copy was blocked by the browser")}>Copy SVG</button>
+            <button type="button" className={BTN} onClick={() => run(() => navigator.clipboard.writeText(svg()), "Copied SVG", "Copy was blocked by the browser")}>{t("Copy SVG")}</button>
             {/* The promise goes straight into ClipboardItem: Safari rejects a write made after an await. */}
-            <button type="button" className={BTN} onClick={() => run(() => navigator.clipboard.write([new ClipboardItem({ "image/png": png() })]), "Copied image", "This browser could not copy the image")}>Copy PNG</button>
-            <button type="button" className={BTN} onClick={() => run(() => downloadBlob(new Blob([svg()], { type: "image/svg+xml" }), `${def.id}.svg`), "SVG download started", "Could not download the SVG")}>Download SVG</button>
-            <button type="button" className={BTN} onClick={() => run(async () => downloadBlob(await png(), `${def.id}.png`), "PNG download started", "Could not download the PNG")}>Download PNG</button>
+            <button type="button" className={BTN} onClick={() => run(() => navigator.clipboard.write([new ClipboardItem({ "image/png": png() })]), "Copied image", "This browser could not copy the image")}>{t("Copy PNG")}</button>
+            <button type="button" className={BTN} onClick={() => run(() => downloadBlob(new Blob([svg()], { type: "image/svg+xml" }), `${def.id}.svg`), "SVG download started", "Could not download the SVG")}>{t("Download SVG")}</button>
+            <button type="button" className={BTN} onClick={() => run(async () => downloadBlob(await png(), `${def.id}.png`), "PNG download started", "Could not download the PNG")}>{t("Download PNG")}</button>
           </div>
 
           <div className="mt-5 flex items-center gap-1.5">
             {FRAMEWORKS.map((f) => (
               <button key={f} type="button" aria-pressed={fw === f} onClick={() => setFw(f)} className={`${BTN} ${fw === f ? "!bg-[#ffd84a]" : ""}`}>{f}</button>
             ))}
-            <button type="button" className={`${BTN} ml-auto`} onClick={() => run(() => navigator.clipboard.writeText(code), "Copied code", "Copy was blocked by the browser")}>Copy code</button>
+            <button type="button" className={`${BTN} ml-auto`} onClick={() => run(() => navigator.clipboard.writeText(code), "Copied code", "Copy was blocked by the browser")}>{t("Copy code")}</button>
           </div>
           <pre className="mt-2 overflow-x-auto rounded-2xl border-2 border-[#1b2040] bg-white p-3 text-xs"><code>{code}</code></pre>
 
-          <h3 className="mt-5 text-sm font-semibold">Related</h3>
+          <h3 className="mt-5 text-sm font-semibold">{t("Related")}</h3>
           <div className="mt-2 flex gap-2">
             {related.map((r) => (
               <button key={r.id} type="button" onClick={() => onSelect(r)} aria-label={r.name} title={r.name} className="rounded-xl p-1 hover:bg-[#ffd84a]">

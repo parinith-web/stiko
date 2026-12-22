@@ -30,7 +30,7 @@ Recoloring re-tints a sticker around its main body color and keeps every layer's
 `packages/stiko` contains the catalog and the React / Vue / Svelte components. See its README and `packages/stiko/skills/stiko-stickers/SKILL.md` for usage.
 
 ## Placeholders to replace
-`config/site.ts` (domain `stiko.example.com`, repo `your-org/stiko`, author) and the monogram in `config/brand-mark.ts`.
+`config/site.ts` (domain `stiko.example.com`, repo `parinith-web/stiko`, author) and the monogram in `config/brand-mark.ts`.
 
 ## Fonts
 Fraunces (display), Figtree (UI) and Patrick Hand (notes), all SIL OFL, bundled in `app/_fonts`.

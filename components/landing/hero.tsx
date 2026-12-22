@@ -1,3 +1,6 @@
+"use client";
+
+import { useT } from "@/lib/i18n";
 import { StaticSticker } from "@/components/landing/static-sticker";
 import { STICKER_COUNT } from "stiko/meta";
 
@@ -13,8 +16,9 @@ const FLOATERS: { id: string; size: number; rotate: number; pos: string; delay: 
 ];
 
 export function Hero() {
+  const t = useT();
   return (
-    <section className="relative overflow-hidden px-5 pb-24 pt-14 sm:pt-20 lg:pb-32">
+    <section className="relative overflow-hidden px-5 pb-24 pt-32 sm:pt-28 lg:pb-32">
       {/* hand-cut paper blobs behind the headline */}
       <svg aria-hidden viewBox="0 0 800 600" className="pointer-events-none absolute left-1/2 top-4 -z-0 w-[1000px] max-w-none -translate-x-1/2 opacity-95 sm:top-0">
         <path d="M120 360C70 250 150 110 300 80C420 55 520 40 620 110C730 190 760 330 690 430C620 530 470 560 340 540C230 525 160 450 120 360Z" fill="#ffe27a" />
@@ -33,20 +37,20 @@ export function Hero() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/logo.svg" alt="Stiko" width={241} height={90} className="mx-auto mb-6" />
         <p className="mx-auto mb-6 inline-flex -rotate-2 items-center gap-2 rounded-full border-2 border-[#1b2040] bg-white px-4 py-1.5 text-sm font-semibold shadow-[3px_3px_0_#1b2040]">
-          <span className="size-2.5 rounded-full bg-[#ff5a45]" /> {STICKER_COUNT} stickers · free · 100% vector
+          <span className="size-2.5 rounded-full bg-[#ff5a45]" /> {t("{n} stickers · free · 100% vector", { n: STICKER_COUNT })}
         </p>
         <h1 className="font-display text-[clamp(2.9rem,9vw,6.4rem)] font-semibold leading-[0.96] tracking-tight">
-          Stickers you can <span className="landing-highlight italic">peel</span> straight into your product.
+          {t("Stickers you can")} <span className="landing-highlight italic">{t("peel")}</span> {t("straight into your product.")}
         </h1>
         <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-[#1b2040]/75 sm:text-xl">
-          A growing sheet of die-cut illustrations with white borders, hard shadows and a lot of personality. Copy the SVG, tint it to your brand, and ship.
+          {t("A growing sheet of die-cut illustrations with white borders, hard shadows and a lot of personality. Copy the SVG, tint it to your brand, and ship.")}
         </p>
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <a href="#sheet" className="landing-btn landing-shadow rounded-2xl border-2 border-[#1b2040] bg-[#1b2040] px-7 py-4 text-base font-semibold text-white">
-            Browse the sheet
+            {t("Browse the sheet")}
           </a>
           <a href="#scenes" className="landing-btn landing-shadow rounded-2xl border-2 border-[#1b2040] bg-white px-7 py-4 text-base font-semibold">
-            See them in the wild ↓
+            {t("See them in the wild ↓")}
           </a>
         </div>
         <p className="mt-8 inline-block rounded-xl border-2 border-dashed border-[#1b2040]/40 bg-white/70 px-4 py-2 font-mono text-sm">

@@ -1,3 +1,6 @@
+"use client";
+
+import { useT } from "@/lib/i18n";
 import { StaticSticker } from "@/components/landing/static-sticker";
 
 const STEPS = [
@@ -7,10 +10,11 @@ const STEPS = [
 ] as const;
 
 export function HowItWorks() {
+  const t = useT();
   return (
     <section id="how" className="mx-auto max-w-6xl px-5 py-20 sm:py-28">
       <h2 className="text-center font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-        Three moves, <span className="italic">zero</span> friction
+        {t("Three moves,")} <span className="italic">{t("zero")}</span> {t("friction")}
       </h2>
       <div className="mt-14 grid gap-10 md:grid-cols-3">
         {STEPS.map((s, i) => (
@@ -20,8 +24,8 @@ export function HowItWorks() {
               <StaticSticker id={s.id} size={132} rotate={i === 1 ? 8 : -6} className="relative" />
               <span className="absolute -left-1 top-1 rounded-full border-2 border-[#1b2040] bg-white px-2.5 py-0.5 font-mono text-xs font-bold">{s.n}</span>
             </div>
-            <h3 className="mt-5 font-display text-3xl font-semibold" style={{ color: s.color }}>{s.title}</h3>
-            <p className="mx-auto mt-3 max-w-xs text-lg leading-relaxed text-[#1b2040]/70">{s.text}</p>
+            <h3 className="mt-5 font-display text-3xl font-semibold" style={{ color: s.color }}>{t(s.title)}</h3>
+            <p className="mx-auto mt-3 max-w-xs text-lg leading-relaxed text-[#1b2040]/70">{t(s.text)}</p>
           </article>
         ))}
       </div>
