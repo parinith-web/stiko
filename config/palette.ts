@@ -1,0 +1,52 @@
+export type PaletteId =
+  | "ink"
+  | "mix"
+  | "coral"
+  | "tangerine"
+  | "sunny"
+  | "grass"
+  | "sky"
+  | "cobalt"
+  | "pink";
+
+export interface PaletteOption {
+  id: PaletteId;
+  label: string;
+  hex: string;
+  kind: "ink" | "mix" | "swatch";
+}
+
+const INK_HEX = "#6b7280";
+
+export const MIX_GRADIENT =
+  "conic-gradient(from 210deg, #ef4444, #f97316, #eab308, #16a34a, #38bdf8, #2563eb, #ec4899, #ef4444)";
+
+export const paletteOptions: readonly PaletteOption[] = [
+  { id: "mix", label: "Original colors", hex: "#f97316", kind: "mix" },
+  { id: "ink", label: "Grey", hex: INK_HEX, kind: "swatch" },
+  { id: "coral", label: "Coral", hex: "#ef4444", kind: "swatch" },
+  { id: "tangerine", label: "Tangerine", hex: "#f97316", kind: "swatch" },
+  { id: "sunny", label: "Sunny", hex: "#eab308", kind: "swatch" },
+  { id: "grass", label: "Grass", hex: "#16a34a", kind: "swatch" },
+  { id: "sky", label: "Sky", hex: "#38bdf8", kind: "swatch" },
+  { id: "cobalt", label: "Cobalt", hex: "#2563eb", kind: "swatch" },
+  { id: "pink", label: "Pink", hex: "#ec4899", kind: "swatch" },
+] as const;
+
+const paletteById = new Map<PaletteId, PaletteOption>(
+  paletteOptions.map((item) => [item.id, item]),
+);
+
+export function findPaletteOption(id: PaletteId): PaletteOption {
+  return paletteById.get(id) ?? paletteOptions[0];
+}
+
+export function resolveStickerColor(paletteId: PaletteId): string | undefined {
+  if (paletteId === "mix") return undefined;
+  if (paletteId === "ink") return INK_HEX;
+  return paletteById.get(paletteId)?.hex ?? INK_HEX;
+}
+
+export function resolveDisplayColor(paletteId: PaletteId): string | undefined {
+  return paletteId === "ink" ? "var(--scribble-ink)" : resolveStickerColor(paletteId);
+}

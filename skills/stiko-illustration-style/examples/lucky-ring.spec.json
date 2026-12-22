@@ -1,0 +1,10 @@
+{
+  "id": "lucky-ring", "name": "Lucky ring", "category": "love-symbols", "tags": ["ring", "heart", "leaf"],
+  "pieces": [
+    { "shape": { "circle": [128, 140, 78] }, "hole": { "circle": [128, 140, 40] }, "fill": "#f2b630" },
+    { "shape": { "path": "M96 70 C96 40 140 40 128 80 C150 50 190 70 160 100 L128 118 Z" }, "fill": "#e8443a" },
+    { "shape": { "heart": [128, 62, 44] }, "fill": "#ff7d92" },
+    { "shape": { "leaf": [60, 70, 90, 30, 14] }, "fill": "#4aa84a" },
+    { "shape": { "line": { "points": [[100, 180], [128, 196], [156, 180]], "width": 6 } }, "fill": "#3d2a22" }
+  ]
+}

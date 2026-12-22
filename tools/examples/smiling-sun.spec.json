@@ -1,0 +1,16 @@
+{
+  "id": "smiling-sun",
+  "name": "Smiling sun",
+  "category": "nature",
+  "tags": ["sun", "sunny", "summer", "weather", "happy"],
+  "pieces": [
+    { "shape": { "star": [128, 128, 108, 76, 12, -90] }, "fill": "#f2a51a" },
+    { "shape": { "circle": [128, 128, 66] }, "fill": "#ffd23f" },
+    { "shape": { "ellipse": [98, 98, 16, 9, -35] }, "fill": "#fff3b0" },
+    { "shape": { "ellipse": [88, 144, 12, 8] }, "fill": "#ff8a7a" },
+    { "shape": { "ellipse": [168, 144, 12, 8] }, "fill": "#ff8a7a" },
+    { "shape": { "curve": { "from": [92, 116], "via": [104, 102], "to": [116, 116], "width": 6 } }, "fill": "#3d2a22" },
+    { "shape": { "curve": { "from": [140, 116], "via": [152, 102], "to": [164, 116] , "width": 6 } }, "fill": "#3d2a22" },
+    { "shape": { "curve": { "from": [102, 146], "via": [128, 174], "to": [154, 146], "width": 6 } }, "fill": "#3d2a22" }
+  ]
+}

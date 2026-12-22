@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./*"],
+      "stiko": ["./packages/stiko/src/index.ts"],
+      "stiko/svg": ["./packages/stiko/src/svg.ts"],
+      "stiko/meta": ["./packages/stiko/src/catalog-meta.ts"],
+      "stiko/core": ["./packages/stiko/src/core.ts"],
+      "stiko/scribble": ["./packages/stiko/src/scribble.tsx"],
+      "stiko/catalog/*": ["./packages/stiko/src/catalog/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": ["node_modules", "packages/stiko/dist"]
+}
