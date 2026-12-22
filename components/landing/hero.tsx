@@ -11,14 +11,14 @@ const FLOATERS: { id: string; size: number; rotate: number; pos: string; delay: 
   { id: "sleepy-fox", size: 128, rotate: 8, pos: "right-[3%] top-[12%]", delay: "-1s" },
   { id: "cat-love", size: 112, rotate: -7, pos: "right-[2%] top-[54%]", delay: "-3s" },
   { id: "coffee-mug", size: 98, rotate: 10, pos: "right-[13%] top-[78%]", delay: "-5s", hide: "hidden lg:block" },
-  { id: "rainbow", size: 120, rotate: 5, pos: "left-[24%] top-[3%]", delay: "-2.5s", hide: "hidden xl:block" },
-  { id: "party-popper", size: 92, rotate: -12, pos: "right-[24%] top-[4%]", delay: "-4.5s", hide: "hidden xl:block" },
+  { id: "rainbow", size: 120, rotate: 5, pos: "left-[24%] top-[11%]", delay: "-2.5s", hide: "hidden xl:block" },
+  { id: "party-popper", size: 92, rotate: -12, pos: "right-[24%] top-[12%]", delay: "-4.5s", hide: "hidden xl:block" },
 ];
 
 export function Hero() {
   const t = useT();
   return (
-    <section className="relative overflow-hidden px-5 pb-24 pt-32 sm:pt-28 lg:pb-32">
+    <section className="relative overflow-hidden px-5 pb-24 pt-40 sm:pt-40 lg:pb-32">
       {/* hand-cut paper blobs behind the headline */}
       <svg aria-hidden viewBox="0 0 800 600" className="pointer-events-none absolute left-1/2 top-4 -z-0 w-[1000px] max-w-none -translate-x-1/2 opacity-95 sm:top-0">
         <path d="M120 360C70 250 150 110 300 80C420 55 520 40 620 110C730 190 760 330 690 430C620 530 470 560 340 540C230 525 160 450 120 360Z" fill="#ffe27a" />
