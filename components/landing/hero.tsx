@@ -17,9 +17,9 @@ const FLOATERS: { id: string; size: number; rotate: number; pos: string; delay: 
 export function Hero() {
   const t = useT();
   return (
-    <section className="relative overflow-hidden px-5 pb-24 pt-40 sm:pt-40 lg:pb-32">
+    <section className="relative overflow-hidden px-5 pb-24 pt-48 lg:pb-32">
       {/* hand-cut paper blobs behind the headline */}
-      <svg aria-hidden viewBox="0 0 800 600" className="pointer-events-none absolute left-1/2 top-28 -z-0 w-[1000px] max-w-none -translate-x-1/2 opacity-95">
+      <svg aria-hidden viewBox="0 0 800 600" className="pointer-events-none absolute left-1/2 top-24 -z-0 w-[1100px] max-w-none -translate-x-1/2 opacity-95">
         <path d="M120 360C70 250 150 110 300 80C420 55 520 40 620 110C730 190 760 330 690 430C620 530 470 560 340 540C230 525 160 450 120 360Z" fill="#ffe27a" />
         <path d="M150 380C110 290 180 170 310 140C420 115 510 105 590 160C680 225 700 330 640 405C575 485 450 510 340 495C250 482 185 440 150 380Z" fill="#fff1b8" />
       </svg>
@@ -32,7 +32,7 @@ export function Hero() {
         </div>
       ))}
 
-      <div className="relative z-10 mx-auto max-w-3xl text-center">
+      <div className="relative z-10 mx-auto max-w-3xl text-center sm:left-5">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/logo.svg" alt="Stiko" width={241} height={90} className="mx-auto mb-6" />
         <p className="mx-auto mb-6 inline-flex -rotate-2 items-center gap-2 rounded-full border-2 border-[#1b2040] bg-white px-4 py-1.5 text-sm font-semibold shadow-[3px_3px_0_#1b2040]">
