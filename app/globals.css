@@ -561,3 +561,19 @@ h1, h2, .font-display { font-family: var(--font-display), Georgia, serif; font-o
 .landing:lang(zh) .italic, .landing:lang(ja) .italic { font-style: normal; }
 .landing:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
 .landing:lang(zh) h1, .landing:lang(ja) h1 { line-height: 1.15; }
+
+/* Press feedback: anything clickable dips briefly. Uses `scale`, so existing transforms stay put. */
+.landing :is(a[href], button) { transition-property: color, background-color, border-color, box-shadow, transform, translate, scale, opacity; transition-duration: .15s; }
+.landing :is(a[href], button):not(:disabled):active { scale: .93; }
+.landing-star-pop { animation: landing-star-pop .9s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes landing-star-pop {
+  0% { opacity: 0; translate: 0 -24px; scale: .2; rotate: -90deg; }
+  35% { opacity: 1; translate: 0 8px; scale: 1.15; rotate: 12deg; }
+  75% { opacity: 1; translate: 0 6px; scale: 1; rotate: -4deg; }
+  100% { opacity: 0; translate: 0 18px; scale: .9; rotate: 0deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing :is(a[href], button):active { scale: 1; }
+  .landing-star-pop { animation-name: landing-star-fade; }
+}
+@keyframes landing-star-fade { 0%, 100% { opacity: 0; } 20%, 80% { opacity: 1; } }
