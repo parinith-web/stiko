@@ -1,4 +1,3 @@
-import { STICKER_COUNT } from "stiko/meta";
 
 export type PackageManager = "npm" | "pnpm" | "yarn" | "bun";
 
@@ -29,11 +28,11 @@ export const siteConfig = {
   npm: `https://www.npmjs.com/package/${npmPackage}`,
   title: "Stiko · Free die-cut SVG stickers for React, Vue, Svelte & web",
   description:
-    `Download ${STICKER_COUNT} free die-cut stickers with white borders and hard shadows. Recolor them in your browser or use them as React, Vue, and Svelte components.`,
+    `Download 200+ free die-cut stickers with white borders and hard shadows. Recolor them in your browser or use them as React, Vue, and Svelte components.`,
   hero: {
     headline: "Paper, thread and ink stickers for the web.",
     description:
-      `${STICKER_COUNT} die-cut stickers with white borders and hard shadows. Recolor live, download SVG/PNG packs, or install from npm.`,
+      `200+ die-cut stickers with white borders and hard shadows. Recolor live, download SVG/PNG packs, or install from npm.`,
   },
   author: {
     name: "The Stiko team",

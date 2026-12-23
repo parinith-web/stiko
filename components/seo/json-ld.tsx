@@ -1,5 +1,5 @@
 import type { StickerMeta } from "stiko/core";
-import { STICKER_COUNT, stikoCatalogMeta } from "stiko/meta";
+import { stikoCatalogMeta } from "stiko/meta";
 
 import { siteConfig } from "@/config/site";
 
@@ -48,7 +48,7 @@ export function HomeJsonLd() {
           priceCurrency: "USD",
         },
         featureList: [
-          `${STICKER_COUNT} hand-drawn hand-made SVG stickers`,
+          `200+ hand-drawn hand-made SVG stickers`,
           "Tree-shakeable React, Vue, and Svelte components",
           "Standalone SVG strings, PNG export, and bulk ZIP packs",
           "Live single-color ink and pastel recoloring",

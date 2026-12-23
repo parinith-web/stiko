@@ -4,7 +4,7 @@ import { useT } from "@/lib/i18n";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Sticker } from "stiko";
 import { type StickerCategory, type StickerDef } from "stiko/core";
-import { STICKER_COUNT, stikoCatalogMeta } from "stiko/meta";
+import { stikoCatalogMeta } from "stiko/meta";
 
 import { StickerPanel } from "@/components/landing/sticker-panel";
 import { downloadStickerPackZip } from "@/lib/sticker-export";
@@ -90,7 +90,7 @@ function CategorySection({
           {t("Download {n} as ZIP", { n: metas.length })}
         </button>
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 min-[1500px]:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
         {metas.map((m) => {
           const def = getLoadedSticker(m.id);
           return (
@@ -130,6 +130,11 @@ export function StickerSheet() {
   const [query, setQuery] = useState("");
   const toastTimer = useRef<number | undefined>(undefined);
   useStickerLoaderVersion();
+  const stickersRef = useRef<HTMLDivElement>(null);
+  const jumpTo = (block: "start" | "end") => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    stickersRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block });
+  };
   const matchCount = useMemo(() => stikoCatalogMeta.filter((m) => matchesQuery(m, query)).length, [query]);
 
   useEffect(() => {
@@ -216,18 +221,33 @@ export function StickerSheet() {
             ))}
           </div>
 
+          {/* stays pinned to the bottom of the sidebar on short desktop screens */}
+          <div className="lg:sticky lg:bottom-0 lg:bg-[#fffaf1] lg:pb-2">
           <button
             type="button"
             onClick={() => download("all")}
             disabled={busy}
             className="landing-btn mt-8 w-full rounded-2xl border-2 border-[#1b2040] bg-[#ff5a45] px-5 py-3.5 text-base font-semibold text-white shadow-[4px_4px_0_#1b2040] disabled:opacity-60"
           >
-            {busy ? t("Packing…") : query.trim() ? t("Download {n} (ZIP)", { n: matchCount }) : t("Download all {n} (ZIP)", { n: STICKER_COUNT })}
+            {busy ? t("Packing…") : query.trim() ? t("Download {n} (ZIP)", { n: matchCount }) : t("Download all {n} (ZIP)", { n: "200+" })}
           </button>
+          <div className="mt-4 grid grid-cols-2 gap-3 pr-1">
+            {([["start", "↑", "Move up"], ["end", "↓", "Move down"]] as const).map(([block, arrow, label]) => (
+              <button
+                key={block}
+                type="button"
+                onClick={() => jumpTo(block)}
+                className="landing-btn rounded-2xl border-2 border-[#1b2040] bg-white px-3 py-2.5 text-sm font-semibold shadow-[3px_3px_0_#1b2040]"
+              >
+                <span aria-hidden>{arrow}</span> {t(label)}
+              </button>
+            ))}
+          </div>
+          </div>
         </aside>
 
         {/* Right: the highlighted sticker panel */}
-        <div className="relative rounded-[2.5rem] border-2 border-[#1b2040] bg-white p-5 shadow-[8px_10px_0_#1b2040] sm:p-8 lg:p-10">
+        <div ref={stickersRef} className="relative scroll-my-6 rounded-[2.5rem] border-2 border-[#1b2040] bg-white p-5 shadow-[8px_10px_0_#1b2040] sm:p-8 lg:p-10">
           <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-48 rounded-t-[2.4rem] bg-gradient-to-b from-[#fff1b8] to-transparent" />
           <div className="relative -mt-14">
             {SECTIONS.map((s) => (

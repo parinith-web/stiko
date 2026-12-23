@@ -78,6 +78,8 @@ const DICT: Record<string, readonly [string, string]> = {
   "Packing…": ["打包中…", "準備中…"],
   "Download {n} (ZIP)": ["下载 {n} 个 (ZIP)", "{n}件をダウンロード (ZIP)"],
   "Download all {n} (ZIP)": ["下载全部 {n} 个 (ZIP)", "全{n}件をダウンロード (ZIP)"],
+  "Move up": ["上移", "上へ移動"],
+  "Move down": ["下移", "下へ移動"],
   "Download {n} as ZIP": ["打包下载 {n} 个", "{n}件をZIPで保存"],
   "No stickers match “{q}”. Try “cat”, “food” or “heart”.": ["没有匹配“{q}”的贴纸。试试 “cat”、“food” 或 “heart”。", "「{q}」は見つかりません。「cat」「food」「heart」をお試しください。"],
   "Open {n}": ["打开 {n}", "{n}を開く"],

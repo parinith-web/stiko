@@ -1,5 +1,5 @@
 import type { StickerCategory, StickerMeta } from "stiko/core";
-import { STICKER_CATEGORY_COUNTS, STICKER_COUNT, stikoCatalogMeta } from "stiko/meta";
+import { STICKER_CATEGORY_COUNTS, stikoCatalogMeta } from "stiko/meta";
 
 import { paletteOptions } from "@/config/palette";
 import { illustrationSkill, installCommands, PACKAGE_MANAGERS, siteConfig } from "@/config/site";
@@ -46,7 +46,7 @@ export function buildLlmsTxt(): string {
 
   return `# ${siteConfig.name}
 
-> ${STICKER_COUNT} die-cut SVG stickers (white border, hard shadow, flat colors) baked into clean vector paths. MIT licensed, tree-shakeable components for React, Vue 3/Nuxt, Svelte 5/SvelteKit, and standalone SVG strings via \`${pkg}\` on npm, plus live recoloring, bulk SVG/PNG ZIP export, and an agent illustration skill.
+> 200+ die-cut SVG stickers (white border, hard shadow, flat colors) baked into clean vector paths. MIT licensed, tree-shakeable components for React, Vue 3/Nuxt, Svelte 5/SvelteKit, and standalone SVG strings via \`${pkg}\` on npm, plus live recoloring, bulk SVG/PNG ZIP export, and an agent illustration skill.
 
 - Site: ${siteConfig.url}
 - npm: ${siteConfig.npm}
@@ -113,13 +113,13 @@ ${illustrationSkill.command}
 - Example prompt: ${illustrationSkill.prompt}
 - Skill source: ${illustrationSkill.source}
 
-## Categories (${STICKER_COUNT} stickers across ${CATEGORIES.length} categories)
+## Categories (200+ stickers across ${CATEGORIES.length} categories)
 
 ${categoryLines}
 
 ## Optional
 
-- [Complete ${STICKER_COUNT}-sticker catalog and API reference](${siteConfig.url}/llms-full.txt): every exact component name, sticker ID, category, default color, tags, and URL in one plain-text file
+- [Complete 200+-sticker catalog and API reference](${siteConfig.url}/llms-full.txt): every exact component name, sticker ID, category, default color, tags, and URL in one plain-text file
 - [Sitemap](${siteConfig.url}/sitemap.xml): the landing page
 `;
 }
@@ -152,7 +152,7 @@ export function buildLlmsFullTxt(): string {
 - npm package: ${pkg} (${siteConfig.npm})
 - Repository: ${siteConfig.github}
 - License: MIT (${siteConfig.author.name})
-- Total stickers: ${STICKER_COUNT}
+- Total stickers: 200+
 
 ## Installation
 
@@ -247,7 +247,7 @@ ${illustrationSkill.command}
 - Example prompt: ${illustrationSkill.prompt}
 - Source: ${illustrationSkill.source}
 
-## Complete Sticker Catalog (${STICKER_COUNT} stickers)
+## Complete Sticker Catalog (200+ stickers)
 
 Every export below is valid in \`stiko-stickers\`, \`stiko-stickers/vue\`, and \`stiko-stickers/svelte\`. For \`stiko-stickers/svg\`, use \`findSticker("<id>")\` or import \`<camelCaseComponentName>Def\` (for example \`CatHappy\` -> \`catHappyDef\`).
 

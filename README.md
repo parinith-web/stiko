@@ -2,7 +2,7 @@
 
 Free die-cut SVG stickers (white border, hard shadow, flat colors) with a scrolling landing page: a searchable, click-to-copy sticker sheet, a one-color tint bar and ZIP downloads. The same artwork ships as a React, Vue, Svelte and plain-SVG package.
 
-**200 stickers in 16 categories**: animals, sea life, nature, cats (with emotions), dogs (with emotions), fruits & veg, food, school, daily life, music, games, sports, tech, characters, winter, hearts & symbols.
+**200+ stickers in 16 categories**: animals, sea life, nature, cats (with emotions), dogs (with emotions), fruits & veg, food, school, daily life, music, games, sports, tech, characters, winter, hearts & symbols.
 
 ## Run it
 ```bash

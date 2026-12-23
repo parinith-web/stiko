@@ -79,7 +79,7 @@ export function StickerPanel({ def, related, tints, initialColor, onSelect, onCl
     <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-[#1b2040]/40" />
-        <Dialog.Content aria-describedby={undefined} className="fixed inset-y-0 right-0 z-40 w-full max-w-md overflow-y-auto border-l-2 border-[#1b2040] bg-[#fffaf1] p-5 text-[#1b2040]">
+        <Dialog.Content aria-describedby={undefined} className="fixed left-1/2 top-1/2 z-40 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[2rem] border-2 border-[#1b2040] bg-[#fffaf1] p-5 text-[#1b2040] shadow-[8px_10px_0_#1b2040] [scrollbar-width:thin] lg:left-[calc(50%+10.75rem)] xl:left-[calc(50%+11.75rem)]">
           <div className="flex items-center justify-between">
             <Dialog.Title className="font-display text-2xl font-semibold">{def.name}</Dialog.Title>
             <Dialog.Close className={BTN}>{t("Close")}</Dialog.Close>
