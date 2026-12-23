@@ -42,13 +42,13 @@ export function Hero() {
           {t("Stickers you can")} <span className="landing-highlight italic">{t("peel")}</span> {t("straight into your product.")}
         </h1>
         <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-[#1b2040]/75 sm:text-xl">
-          {t("A growing sheet of die-cut illustrations with white borders, hard shadows and a lot of personality. Copy the SVG, tint it to your brand, and ship.")}
+          {t("Die-cut stickers with white borders and hard shadows. Copy the SVG, tint it and ship.")}
         </p>
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-          <a href="#sheet" className="landing-btn landing-shadow rounded-2xl border-2 border-[#1b2040] bg-[#1b2040] px-7 py-4 text-base font-semibold text-white">
+          <a href="#sheet" className="landing-shadow rounded-2xl border-2 border-[#1b2040] bg-[#1b2040] px-7 py-4 text-base font-semibold text-white">
             {t("Browse the sheet")}
           </a>
-          <a href="#scenes" className="landing-btn landing-shadow rounded-2xl border-2 border-[#1b2040] bg-white px-7 py-4 text-base font-semibold">
+          <a href="#scenes" className="landing-shadow rounded-2xl border-2 border-[#1b2040] bg-white px-7 py-4 text-base font-semibold">
             {t("See them in the wild ↓")}
           </a>
         </div>

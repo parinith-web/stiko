@@ -8,12 +8,13 @@ export type Lang = (typeof LANGS)[number][0];
 // English text is the key: [Chinese, Japanese]. A missing key falls back to English.
 const DICT: Record<string, readonly [string, string]> = {
   "by": ["作者", "制作"],
+  "Star": ["加星", "スター"],
   "Star on GitHub": ["在 GitHub 上加星", "GitHub でスター"],
   "{n} stickers · free · 100% vector": ["{n} 款贴纸 · 免费 · 100% 矢量", "ステッカー{n}種 · 無料 · 100%ベクター"],
   "Stickers you can": ["把贴纸", "はがして"],
   "peel": ["轻松揭下", "そのまま貼れる"],
   "straight into your product.": ["贴进你的产品。", "ステッカー。"],
-  "A growing sheet of die-cut illustrations with white borders, hard shadows and a lot of personality. Copy the SVG, tint it to your brand, and ship.": ["不断增加的模切插画，带白边、硬阴影，个性十足。复制 SVG，调成你的品牌色，即刻上线。", "白フチと濃い影が個性的な、増え続けるダイカットイラスト集。SVGをコピーし、ブランドカラーに染めて公開できます。"],
+  "Die-cut stickers with white borders and hard shadows. Copy the SVG, tint it and ship.": ["带白边和硬阴影的模切贴纸。复制 SVG，调好颜色即可上线。", "白フチと濃い影のダイカットステッカー。SVGをコピーして、色を変えて公開。"],
   "Browse the sheet": ["浏览贴纸", "一覧を見る"],
   "See them in the wild ↓": ["看看实际效果 ↓", "使用例を見る ↓"],
   "Three moves,": ["三步搞定，", "3ステップ、"],
