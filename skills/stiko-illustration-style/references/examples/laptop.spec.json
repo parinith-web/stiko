@@ -1,0 +1,417 @@
+{
+  "id": "laptop",
+  "name": "Laptop",
+  "category": "tech",
+  "tags": [
+    "computer",
+    "notebook",
+    "device"
+  ],
+  "wobble": 0.6,
+  "pieces": [
+    {
+      "shape": {
+        "rect": [
+          48,
+          50,
+          160,
+          116,
+          12
+        ]
+      },
+      "fill": "#5b83bd",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          59,
+          61,
+          138,
+          94,
+          5
+        ]
+      },
+      "fill": "#9fd4e4",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          70,
+          72,
+          70,
+          70,
+          7
+        ]
+      },
+      "fill": "#fdf6e6",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          78,
+          81,
+          36,
+          7,
+          3.5
+        ]
+      },
+      "fill": "#e4606b",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          78,
+          96,
+          52,
+          6,
+          3
+        ]
+      },
+      "fill": "#8a7c96",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          78,
+          108,
+          44,
+          6,
+          3
+        ]
+      },
+      "fill": "#8a7c96",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          78,
+          122,
+          26,
+          11,
+          4
+        ]
+      },
+      "fill": "#4a9d93",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          148,
+          72,
+          38,
+          31,
+          6
+        ]
+      },
+      "fill": "#f8cb4c",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          148,
+          111,
+          38,
+          31,
+          6
+        ]
+      },
+      "fill": "#ee8a4c",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "path": "M50 164 L206 164 L236 196 Q240 204 230 204 L26 204 Q16 204 20 196 Z"
+      },
+      "fill": "#7189b5",
+      "role": "body",
+      "depth": {
+        "offset": [
+          0,
+          11
+        ],
+        "fill": "#456596"
+      }
+    },
+    {
+      "shape": {
+        "rect": [
+          66.0,
+          170,
+          9,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          78.6,
+          170,
+          9,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          91.2,
+          170,
+          9,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          103.8,
+          170,
+          9,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          116.4,
+          170,
+          9,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          129.0,
+          170,
+          9,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          141.6,
+          170,
+          9,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          154.2,
+          170,
+          9,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          166.8,
+          170,
+          9,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          179.39999999999998,
+          170,
+          9,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          59.0,
+          178,
+          10,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          73.0,
+          178,
+          10,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          87.0,
+          178,
+          10,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          101.0,
+          178,
+          10,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          115.0,
+          178,
+          10,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          129.0,
+          178,
+          10,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          143.0,
+          178,
+          10,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          157.0,
+          178,
+          10,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          171.0,
+          178,
+          10,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          185.0,
+          178,
+          10,
+          5,
+          1.5
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          108,
+          189,
+          40,
+          9,
+          3
+        ]
+      },
+      "fill": "#9fb0d0",
+      "role": "detail"
+    }
+  ]
+}

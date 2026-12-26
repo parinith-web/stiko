@@ -77,8 +77,6 @@ playing-card
 puzzle-piece
 basketball
 tennis-ball
-smartphone
-laptop
 light-bulb
 battery
 wifi-signal

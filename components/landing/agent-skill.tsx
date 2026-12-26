@@ -2,17 +2,9 @@
 
 import { type ReactNode, useEffect, useState } from "react";
 import { Dialog } from "radix-ui";
-import { findSticker, toSvgString } from "stiko/svg";
 
 import { illustrationSkill } from "@/config/site";
 import { useT } from "@/lib/i18n";
-
-// stickers drawn in the style the skill teaches, peeking over the panel
-const PEEK = (["coffee-mug", "balloon", "banana", "diamond", "calculator"] as const).map((id, i) => ({
-  id,
-  svg: toSvgString(findSticker(id)!, { size: 56 }),
-  rotate: [-12, 6, -4, 10, -7][i],
-}));
 
 const [PREFIX, SKILL_FLAG] = illustrationSkill.command.split(" --skill ");
 const MENTION = `$${illustrationSkill.name}`;
@@ -67,12 +59,7 @@ export function AgentSkill() {
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-[#1b2040]/40" />
         <Dialog.Content className="fixed left-1/2 top-1/2 z-40 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 text-[#1b2040]">
-          <div aria-hidden className="pointer-events-none -mb-3 flex justify-end pr-16">
-            {PEEK.map((s) => (
-              <span key={s.id} className="-ml-2" style={{ rotate: `${s.rotate}deg` }} dangerouslySetInnerHTML={{ __html: s.svg }} />
-            ))}
-          </div>
-          <div className="relative max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-[2rem] border-2 border-[#1b2040] bg-[#fffaf1] p-5 shadow-[8px_10px_0_#1b2040] [scrollbar-width:thin]">
+          <div className="relative max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[2rem] border-2 border-[#1b2040] bg-[#fffaf1] p-5 shadow-[8px_10px_0_#1b2040] [scrollbar-width:thin]">
             <div className="flex items-center justify-between gap-3">
               <Dialog.Title className="font-display text-2xl font-semibold">{t("Stiko illustration style")}</Dialog.Title>
               <Dialog.Close className="rounded-full border-2 border-[#1b2040] bg-white px-3 py-1 text-sm font-semibold hover:bg-[#ffd84a]">{t("Close")}</Dialog.Close>

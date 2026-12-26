@@ -1,0 +1,190 @@
+{
+  "id": "smartphone",
+  "name": "Smartphone",
+  "category": "tech",
+  "tags": [
+    "phone",
+    "mobile",
+    "device"
+  ],
+  "rotate": 7,
+  "wobble": 0.7,
+  "pieces": [
+    {
+      "shape": {
+        "rect": [
+          70,
+          28,
+          108,
+          200,
+          22
+        ]
+      },
+      "fill": "#5b83bd",
+      "role": "body",
+      "depth": {
+        "offset": [
+          11,
+          7
+        ],
+        "fill": "#456596"
+      }
+    },
+    {
+      "shape": {
+        "rect": [
+          80,
+          40,
+          88,
+          174,
+          13
+        ]
+      },
+      "fill": "#9fd4e4",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          105,
+          46,
+          38,
+          11,
+          5.5
+        ]
+      },
+      "fill": "#3c4d6e",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          91,
+          84,
+          19,
+          21,
+          6
+        ]
+      },
+      "fill": "#e4606b",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          116,
+          84,
+          19,
+          21,
+          6
+        ]
+      },
+      "fill": "#f8cb4c",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          141,
+          84,
+          19,
+          21,
+          6
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          91,
+          113,
+          19,
+          21,
+          6
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          116,
+          113,
+          19,
+          21,
+          6
+        ]
+      },
+      "fill": "#4a9d93",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          141,
+          113,
+          19,
+          21,
+          6
+        ]
+      },
+      "fill": "#ee8a4c",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          90,
+          154,
+          70,
+          34,
+          9
+        ]
+      },
+      "fill": "#fdf6e6",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          100,
+          163,
+          40,
+          6,
+          3
+        ]
+      },
+      "fill": "#5b83bd",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          100,
+          174,
+          26,
+          6,
+          3
+        ]
+      },
+      "fill": "#a9d6c6",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          104,
+          200,
+          40,
+          6,
+          3
+        ]
+      },
+      "fill": "#3c4d6e",
+      "role": "detail"
+    }
+  ]
+}
