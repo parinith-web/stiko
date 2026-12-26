@@ -1,19 +1,10 @@
 // Renders a sticker spec into Stiko's die-cut sticker style.
-// Style recipe (do not change per sticker, the whole catalog shares it):
-//   punchy flat colors, a soft shadow under every overlapping piece, a 6 unit white die-cut border,
-//   and a hard navy shadow offset 4 right / 5 down. Output is fill-only layers on a 256 x 256 canvas.
+// The look is Trazo's (see trazo-diecut.mjs and paint.mjs): uneven hand-cut edges, flat tone bands,
+// darker coloured rims, then a white die-cut border and a hard navy shadow. Do not change it per sticker.
 import * as g from "./geometry.mjs";
+import { dieCut } from "./trazo-diecut.mjs";
 
-export const STYLE = Object.freeze({
-  canvas: 256,
-  border: 6,
-  shadowOffset: [4, 5],
-  shadowColor: "#1b2040",
-  pieceShadowOffset: [1.6, 2.4],
-  pieceShadowColor: "rgba(42,16,48,0.24)",
-  margin: 5,
-  punch: 1.25,
-});
+export const STYLE = Object.freeze({ canvas: 256, shadowColor: "#1b2040", punch: 1.25 });
 
 export const CATEGORIES = [
   "animals", "sea", "nature", "cats", "dogs", "fruits-veg", "food", "school",
@@ -84,30 +75,11 @@ export function forgeSticker(spec) {
   });
 
   const silhouette = opts.smooth ? g.smooth(g.union(...pieces.map((p) => p.geom)), { tolerance: 0.6, iterations: 2 }) : g.union(...pieces.map((p) => p.geom));
-  const border = g.offset(silhouette, STYLE.border);
-  const [bx0, by0, bx1, by1] = g.bounds(border);
-  const [sx, sy] = STYLE.shadowOffset, w = bx1 + sx - bx0, h = by1 + sy - by0;
-  const s = Math.min((STYLE.canvas - 2 * STYLE.margin) / w, (STYLE.canvas - 2 * STYLE.margin) / h, 1);
-  const tx = STYLE.canvas / 2 - ((bx0 + bx1 + sx) / 2) * s, ty = STYLE.canvas / 2 - ((by0 + by1 + sy) / 2) * s;
-  const fit = (geom) => g.scaleAbout(geom, s, tx, ty);
-
-  const S = fit(silhouette), B = fit(border);
   const base = pieces.reduce((a, b) => (b.area > a.area ? b : a));
   const color = (p) => rgbToHex(p.dark ? p.rgb.map((v) => v * 0.85) : opts.punchy ? punchy(p.rgb) : p.rgb);
-  const layers = [];
-  const push = (geom, fill) => { const d = g.toPathD(geom); if (d) layers.push({ d, fill }); };
-
-  push(g.translate(B, sx * s, sy * s), STYLE.shadowColor);
-  push(B, "#ffffff");
-  push(S, color(base));
-  for (const p of pieces) {
-    const geom = fit(p.geom);
-    if (p !== base && !p.dark) {
-      const sh = g.intersection(g.translate(geom, STYLE.pieceShadowOffset[0] * s, STYLE.pieceShadowOffset[1] * s), S);
-      if (sh.length) push(sh, STYLE.pieceShadowColor);
-    }
-    push(geom, color(p));
-  }
+  const art = dieCut(spec.id, pieces.map((p) => ({ geom: p.geom, fill: color(p) })), { shadowColor: STYLE.shadowColor });
+  const { layers } = art;
+  const S = g.pathToGeom(art.d);
 
   if (pieces.length < 3) warnings.push("Only " + pieces.length + " piece(s): add a shade, a highlight and a face or detail so it matches the catalog.");
   if (g.area(S) < 256 * 256 * 0.12) warnings.push("The sticker is small on the canvas. Draw it larger so it reads at 16 px.");
@@ -118,7 +90,7 @@ export function forgeSticker(spec) {
   const entry = {
     id: spec.id, name: spec.name, category: spec.category, mixColor,
     tags: [...new Set([...(spec.tags ?? []), spec.category])],
-    viewBox: "0 0 256 256", d: g.toPathD(g.smooth(S, { tolerance: 0.2, iterations: 0 })), layers,
+    viewBox: "0 0 256 256", d: art.d, layers,
   };
   const body = layers.map((l) => `<path d="${l.d}" fill="${l.fill}" fill-rule="evenodd"/>`).join("");
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="${spec.name}"><title>${spec.name}</title>${body}</svg>`;

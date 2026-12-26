@@ -5,7 +5,7 @@ description: Draw new stickers in the Stiko die-cut style, check them at 16 px a
 
 # Stiko sticker forge
 
-Stiko stickers share one look: flat, slightly punchy colors; a soft shadow under overlapping pieces; a white die-cut border; and a hard navy drop shadow. **You do not draw the border or shadows.** You describe the shapes and colors in a JSON spec and the forge applies the style, so every new sticker matches the catalog.
+Stiko stickers share one look, taken from Trazo: uneven hand-cut edges, flat tone bands, darker colored rims, a white die-cut border and a hard navy drop shadow. **You do not draw the texture, rims, border or shadows.** You describe the shapes and colors in a JSON spec and the forge applies the style, so every new sticker matches the catalog.
 
 Run everything from the repository root. Node 20+ is required. Run `npm install` once.
 

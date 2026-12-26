@@ -46,9 +46,8 @@ Closed shapes (`circle`, `ellipse`, `rect`, `polygon`, `path`, `heart`, `star`, 
 
 ## What the forge adds
 
-- Smooths every piece, merges them into one silhouette and grows a 6 unit white border around it (holes keep their border).
-- Draws a hard navy shadow (`#1b2040`) offset 4 right and 5 down.
-- Adds a soft shadow under every light piece that overlaps another, clipped to the silhouette.
+- Smooths every piece, then paints it in the Trazo style: uneven edges, tone bands, highlights and a darker colored rim. Small, thin or dark details stay flat.
+- Merges everything into one silhouette, grows a 6 unit white border around it and draws a hard navy shadow (`#1b2040`) offset 4 right and 5 down.
 - Fits the result into the 256 x 256 canvas with a small margin.
 - Outputs fill-only paths (no strokes, filters or gradients), which is what keeps recoloring, PNG export and the React/Vue/Svelte components working.
 
