@@ -1,48 +1,48 @@
 ---
 name: stiko-illustration-style
-description: Draw new stickers in the Stiko die-cut style, check them at 16 px and add them to the catalog, using the sticker forge in this repository. Use when asked to create or add a Stiko sticker, illustration, icon or emoji-style drawing, or to verify a sticker at small sizes or in one color.
+description: Draw, refine and visually review Stiko-style die-cut sticker SVGs from a text subject or existing artwork. Use for single stickers, coordinated sets, icons or emoji-style drawings that should match the Stiko catalog, and for adding them to the Stiko repository. Skip photos and brand logos.
 ---
 
-# Stiko sticker forge
+# Stiko illustration style
 
-Stiko stickers share one look, taken from Trazo: uneven hand-cut edges, flat tone bands, darker colored rims, a white die-cut border and a hard navy drop shadow. **You do not draw the texture, rims, border or shadows.** You describe the shapes and colors in a JSON spec and the forge applies the style, so every new sticker matches the catalog.
+Draw chunky, freehand-looking stickers: soft uneven contours, muted warm flat color, a darker rim of the same hue that is heavier on the bottom right, a few blob highlights, a white die-cut border and a hard navy shadow. The builder paints all of that. You design the shapes.
 
-Run everything from the repository root. Node 20+ is required. Run `npm install` once.
+Do not add black outlines, pen hatching, gradients, or glossy vector shading. Do not use jagged or noisy edges. Avoid a childish look: proportions should be believable and objects should be built the way the real thing is built.
 
-## Workflow
+## Prepare
 
-1. **Write a spec** (JSON). See `references/spec-format.md` and `examples/`.
-2. **Forge it:** `npm run sticker:forge -- path/to/spec.json --out tools/out`
-   Produces `tools/out/<id>.svg` (preview) and `tools/out/<id>.entry.json` (catalog entry) and prints warnings.
-3. **Review it:** `npm run sticker:review -- tools/out/<id>.svg` and look at `tools/out/review.png`.
-   It shows the sticker at 96, 48, 32 and 16 px on light and dark, plus 16 px magnified.
-   Fix the spec and repeat until the checklist below passes.
-4. **Add it:** `npm run sticker:add -- tools/out/<id>.entry.json`, then `npm run pkg:build`, `npx tsc --noEmit` and `npm run build`.
-   The landing page, search, ZIP downloads, React/Vue/Svelte components and `llms.txt` pick it up automatically.
+- Open the reference boards for the subject family: [creatures](assets/reference/creatures.png), [objects](assets/reference/objects.png) and [everyday things](assets/reference/everyday-things.png). Confirm the images rendered before judging style, and report any you cannot load.
+- For an existing UI, note the subjects, display sizes and backgrounds first.
 
-Adding a sticker only appends to the catalog. Never edit or regenerate existing stickers.
+## Draw
 
-## Drawing rules
+- Pick one recognizable silhouette and the one or two features that separate it from its closest lookalike.
+- Work on a `256 x 256` canvas with 3 to 16 pieces, back to front. Give big parts `role: "body"`, shadow areas `role: "shade"` and small marks `role: "detail"`.
+- Give boxy objects a visible side with `depth`, or a slight tilt with `rotate`.
+- Use the muted palette in the [spec guide](references/spec-format.md), with one dominant hue per object and a warm near-black for eyes.
+- Creatures can have simple eyes and blush. Leave objects faceless unless a character is asked for.
+- Draw original artwork. Do not trace existing characters, logos or brand marks.
+- Start from a [worked example](references/examples/) (`*.spec.json` with its `*.svg`), then write your spec and build it. The builder needs Node 18 or newer and no packages:
 
-- Canvas is 256 x 256. Center the subject and fill roughly 70 to 90 percent of it. The forge rescales to fit, but tiny drawings stay tiny.
-- Use 4 to 9 pieces, listed back to front: a large base shape, a second tone for shade, a highlight, then details (eyes, mouth, small accents). The largest piece becomes the sticker's main color.
-- Flat colors only. No gradients, filters, blur, text or hairlines. Detail lines should be at least 5 units wide; eyes and noses at least 6 units.
-- Use a dark color (about `#3d2a22`) for eyes, mouths and small marks. Dark pieces are drawn without a shadow.
-- Shapes should feel hand-cut: slightly asymmetric, rounded, never a perfect ruler line. The forge smooths corners, so you can use simple polygons.
-- Draw original artwork. Do not trace or imitate existing characters, logos or brand marks.
-- Pick the closest category. Valid categories are: `animals`, `sea`, `nature`, `cats`, `dogs`, `fruits-veg`, `food`, `school`, `daily-life`, `music`, `games`, `sports`, `tech`, `characters`, `winter`, `love-symbols`.
-- Give the sticker a kebab-case `id`, a human `name` and 3 to 8 lowercase `tags` that someone might search for.
+```text
+node <skill-dir>/scripts/build_sticker.mjs <subject.spec.json> --out <dir>
+```
 
-## Review checklist
+It writes `<id>.svg` (the sticker) and `<id>.entry.json` (the catalog entry).
 
-- At 16 px the silhouette is still recognizable on the light and the dark background.
-- At 48 px the main details (eyes, mouth, labels) are visible.
-- No warnings from the forge about size, piece count or missing dark details.
-- The sticker is clearly different from existing ones in the same category.
-- One-color test: `toSvgString(def, { color: "#3b82f6" })` and `{ color: "#6b7280" }` (grey) must stay readable. Recoloring keeps each layer's light/dark relationship, so make neighboring pieces differ in lightness, not only in hue.
+## Review and revise
 
-## Reference
+Follow the [visual review workflow](references/visual-review.md) for every draft. Check the close-up, 48 px and 16 px on light and dark. Fix silhouette and defining features before color.
 
-- `references/spec-format.md`: every shape type, options and error messages.
-- `examples/smiling-sun.spec.json`: a face with rays, cheeks and curved details.
-- `examples/lucky-ring.spec.json`: a shape with a hole, a custom path, a heart and a leaf.
+Deliver the SVGs and a preview, and name any issue you could not resolve.
+
+## Add to the Stiko repository
+
+Only when working inside the Stiko repository and the user wants the sticker in the catalog:
+
+```text
+npm run sticker:add -- <dir>/<id>.entry.json
+npm run pkg:build && npx tsc --noEmit && npm run build
+```
+
+Adding appends to the catalog. Do not regenerate existing stickers.

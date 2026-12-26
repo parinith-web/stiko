@@ -1,0 +1,208 @@
+{
+  "id": "calculator",
+  "name": "Calculator",
+  "category": "school",
+  "tags": [
+    "math",
+    "numbers"
+  ],
+  "pieces": [
+    {
+      "shape": {
+        "rect": [
+          62,
+          30,
+          132,
+          196,
+          20
+        ]
+      },
+      "fill": "#5b83bd",
+      "role": "body",
+      "depth": {
+        "offset": [
+          14,
+          8
+        ],
+        "fill": "#456596"
+      }
+    },
+    {
+      "shape": {
+        "rect": [
+          62,
+          30,
+          132,
+          196,
+          20
+        ]
+      },
+      "fill": "#456596",
+      "role": "shade",
+      "clip": {
+        "rect": [
+          176,
+          30,
+          30,
+          196
+        ]
+      }
+    },
+    {
+      "shape": {
+        "rect": [
+          76,
+          46,
+          104,
+          48,
+          9
+        ]
+      },
+      "fill": "#3c4d6e",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          80,
+          50,
+          96,
+          40,
+          6
+        ]
+      },
+      "fill": "#d5e8b0",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          146,
+          66,
+          20,
+          8,
+          2
+        ]
+      },
+      "fill": "#1f3326",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "rect": [
+          78,
+          112,
+          28,
+          24,
+          7
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          114,
+          112,
+          28,
+          24,
+          7
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          150,
+          112,
+          28,
+          24,
+          7
+        ]
+      },
+      "fill": "#ee8a4c",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          78,
+          146,
+          28,
+          24,
+          7
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          114,
+          146,
+          28,
+          24,
+          7
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          150,
+          146,
+          28,
+          24,
+          7
+        ]
+      },
+      "fill": "#ee8a4c",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          78,
+          180,
+          28,
+          24,
+          7
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          114,
+          180,
+          28,
+          24,
+          7
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "rect": [
+          150,
+          180,
+          28,
+          24,
+          7
+        ]
+      },
+      "fill": "#ee8a4c",
+      "role": "body"
+    }
+  ]
+}

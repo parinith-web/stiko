@@ -1,6 +1,6 @@
 {
   "name": "stiko-stickers",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Hand-drawn sticker SVGs for React, Vue, Svelte, and web interfaces.",
   "homepage": "https://stiko.example.com",
   "type": "module",

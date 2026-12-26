@@ -12,10 +12,10 @@ npm run build      # builds packages/stiko, then the site
 ```
 
 ## Make a new sticker
-The repository includes a sticker forge, so people and AI agents can draw new stickers that match the catalog exactly. You describe shapes and colors in a JSON spec; the forge adds the die-cut border, hard shadow, smoothing and soft layer shadows.
+The repository includes a sticker forge, so people and AI agents can draw new stickers that match the catalog exactly. You describe shapes and colors in a JSON spec; the forge adds the freehand edges, darker rims, highlights, die-cut border and hard shadow.
 
 ```bash
-npm run sticker:forge -- skills/stiko-illustration-style/examples/smiling-sun.spec.json --out tools/out
+npm run sticker:forge -- skills/stiko-illustration-style/references/examples/smiling-sun.spec.json --out tools/out
 npm run sticker:review -- tools/out/smiling-sun.svg      # 96 / 48 / 32 / 16 px on light and dark
 npm run sticker:add -- tools/out/smiling-sun.entry.json  # append to the catalog
 npm run pkg:build

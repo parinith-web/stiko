@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stiko Illustration Style"
+  short_description: "Draw and visually review Stiko sticker SVGs"
+  default_prompt: "Use $stiko-illustration-style to draw and visually review a small set of Stiko sticker SVGs."

@@ -1,0 +1,107 @@
+{
+  "id": "coffee-mug",
+  "name": "Coffee mug",
+  "category": "daily-life",
+  "tags": [
+    "coffee",
+    "drink",
+    "cup"
+  ],
+  "pieces": [
+    {
+      "shape": {
+        "rect": [
+          150,
+          118,
+          68,
+          72,
+          30
+        ]
+      },
+      "fill": "#4a9d93",
+      "role": "body",
+      "hole": {
+        "rect": [
+          166,
+          134,
+          36,
+          40,
+          17
+        ]
+      }
+    },
+    {
+      "shape": {
+        "path": "M56 98 L176 98 L176 196 Q176 220 152 220 L80 220 Q56 220 56 196 Z"
+      },
+      "fill": "#4a9d93",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "path": "M56 98 L176 98 L176 196 Q176 220 152 220 L80 220 Q56 220 56 196 Z"
+      },
+      "fill": "#397d77",
+      "role": "shade",
+      "clip": {
+        "rect": [
+          148,
+          90,
+          40,
+          140
+        ]
+      }
+    },
+    {
+      "shape": {
+        "rect": [
+          70,
+          120,
+          9,
+          70,
+          4.5
+        ]
+      },
+      "fill": "#a9d6c6",
+      "role": "detail"
+    },
+    {
+      "shape": {
+        "ellipse": [
+          116,
+          98,
+          60,
+          15
+        ]
+      },
+      "fill": "#fdf0d2",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "ellipse": [
+          116,
+          98,
+          50,
+          9.5
+        ]
+      },
+      "fill": "#80462f",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "path": "M96 76 C80 60 108 50 96 30 L107 30 C120 50 92 60 107 76 Z"
+      },
+      "fill": "#d9ccd8",
+      "role": "body"
+    },
+    {
+      "shape": {
+        "path": "M132 76 C116 60 144 50 132 30 L143 30 C156 50 128 60 143 76 Z"
+      },
+      "fill": "#d9ccd8",
+      "role": "body"
+    }
+  ]
+}

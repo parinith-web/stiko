@@ -104,7 +104,7 @@ const stamped = toSvgString(findSticker("crescent-moon")!, { size: 48, color: "#
 
 ## Agent Skill
 
-Need a sticker that is not in the catalog? Install the Stiko illustration skill so your AI coding agent can draw original stickers in the Stiko style with the repository's sticker forge (\`npm run sticker:forge\`), review them at small sizes (16 px+) and add them to the catalog:
+Need a sticker that is not in the catalog? Install the Stiko illustration skill so your AI coding agent can draw original stickers in the Stiko style with a self-contained builder (no packages needed), review them at small sizes (16 px+) and, inside the repository, add them to the catalog:
 
 \`\`\`bash
 ${illustrationSkill.command}
@@ -237,7 +237,7 @@ ${swatches}
 
 ## Agent Illustration Skill
 
-Install the Stiko illustration skill so an AI agent can generate new SVG stickers in the catalog style (spec JSON -> \`npm run sticker:forge\` -> \`npm run sticker:review\` -> \`npm run sticker:add\`) and visually review them at 16 px and larger sizes:
+Install the Stiko illustration skill so an AI agent can generate new SVG stickers in the catalog style (spec JSON -> bundled builder -> visual review, plus \`npm run sticker:add\` inside the repository) and visually review them at 16 px and larger sizes:
 
 \`\`\`bash
 ${illustrationSkill.command}

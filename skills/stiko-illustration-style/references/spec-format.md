@@ -2,60 +2,70 @@
 
 ```json
 {
-  "id": "smiling-sun",
-  "name": "Smiling sun",
+  "id": "pebble",
+  "name": "Pebble",
   "category": "nature",
-  "tags": ["sun", "summer", "weather"],
-  "options": { "smooth": true, "punchy": true },
+  "tags": ["stone"],
   "pieces": [
-    { "shape": { "circle": [128, 128, 66] }, "fill": "#ffd23f" }
+    { "shape": { "ellipse": [128, 140, 90, 66, -8] }, "fill": "#8a7c96", "role": "body" },
+    { "shape": { "ellipse": [128, 140, 90, 66, -8] }, "clip": { "rect": [0, 160, 256, 96] }, "fill": "#6f6380", "role": "shade" },
+    { "shape": { "ellipse": [96, 116, 20, 9, -25] }, "fill": "#d9ccd8", "role": "detail" }
   ]
 }
 ```
 
-| Field | Required | Notes |
-| --- | --- | --- |
-| `id` | yes | kebab-case, unique in the catalog. Becomes the React component name in PascalCase. |
-| `name` | yes | Display name. |
-| `category` | yes | One of the 16 categories listed in `SKILL.md`. |
-| `tags` | no | Lowercase search words. The category is added automatically. |
-| `options.smooth` | no | Default `true`. Rounds corners so edges look hand-cut. |
-| `options.punchy` | no | Default `true`. Boosts color saturation to match the catalog. Set `false` to keep exact colors. |
-| `pieces` | yes | Drawn in order, back to front. |
+| Field | Notes |
+| --- | --- |
+| `id`, `name`, `category` | Required. `id` is kebab-case. |
+| `tags` | Lowercase search words. |
+| `rotate` | Tilts the whole drawing, in degrees around the center. |
+| `wobble` | Freehand bend strength. Default `1`; use `0.6` for geometric objects, up to `1.3` for soft creatures. |
+| `pieces` | Required. Drawn in order, back to front. |
+
+Categories: `animals`, `sea`, `nature`, `cats`, `dogs`, `fruits-veg`, `food`, `school`, `daily-life`, `music`, `games`, `sports`, `tech`, `characters`, `winter`, `love-symbols`.
 
 ## Pieces
 
-Each piece is `{ "shape": ..., "fill": "#rrggbb", "hole": optionalShape }`. `hole` is subtracted from `shape`, which makes rings and cut-outs.
+| Field | Notes |
+| --- | --- |
+| `shape` | One shape object, or an array that is merged. |
+| `fill` | `#rrggbb`. |
+| `role` | `body` gets the darker rim, and large bodies get highlight blobs. `shade` and `detail` are painted flat. |
+| `clip` | Keeps only the part inside this shape. Use it for shade and stripes. |
+| `hole` | Cuts this shape out, for rings and handles. |
+| `depth` | `{ "offset": [14, 8], "fill": "#456596" }` adds a visible side behind the piece. |
 
-## Shapes (canvas 256 x 256, y grows downward)
+## Shapes (y grows downward)
 
-| Shape | Value | Example |
-| --- | --- | --- |
-| `circle` | `[cx, cy, r]` | `{ "circle": [128, 128, 60] }` |
-| `ellipse` | `[cx, cy, rx, ry, rotationDegrees?]` | `{ "ellipse": [128, 150, 80, 50, -20] }` |
-| `rect` | `[x, y, width, height, cornerRadius?]` | `{ "rect": [60, 90, 136, 100, 16] }` |
-| `polygon` | `[[x, y], ...]` | `{ "polygon": [[40, 80], [90, 30], [120, 90]] }` |
-| `path` | SVG path string using `M L H V C Q Z` (absolute or relative) | `{ "path": "M96 70 C96 40 140 40 128 80 Z" }` |
-| `heart` | `[cx, cy, size]` | `{ "heart": [128, 128, 120] }` |
-| `star` | `[cx, cy, outerRadius, innerRadius, points?, rotationDegrees?]` | `{ "star": [128, 128, 100, 70, 12] }` |
-| `leaf` | `[x0, y0, x1, y1, width]` | `{ "leaf": [60, 70, 90, 30, 14] }` |
-| `line` | `{ "points": [[x, y], ...], "width": 6 }` | a stroke with round ends, for whiskers and details |
-| `curve` | `{ "from": [x, y], "via": [x, y], "to": [x, y], "width": 6 }` | a curved stroke, for smiles and eyes |
+| Key | Value |
+| --- | --- |
+| `circle` | `[cx, cy, r]` |
+| `ellipse` | `[cx, cy, rx, ry, rotationDeg]` |
+| `rect` | `[x, y, width, height, cornerRadius]` |
+| `polygon` | `[[x, y], ...]` |
+| `path` | SVG path using `M L H V C Q Z` |
+| `heart` | `[cx, cy, size]` |
+| `star` | `[cx, cy, outer, inner, points, rotationDeg]` |
+| `leaf` | `[x0, y0, x1, y1, width]` |
+| `line` | `{ "points": [[x, y], ...], "width": 6 }` |
+| `curve` | `{ "from": [x, y], "via": [x, y], "to": [x, y], "width": 6 }` |
 
-Closed shapes (`circle`, `ellipse`, `rect`, `polygon`, `path`, `heart`, `star`, `leaf`) become filled pieces. `line` and `curve` become filled outlines of the stroke.
+## Palette
 
-## What the forge adds
+| Hue | Base | Shade | Light |
+| --- | --- | --- | --- |
+| Blue | `#5b83bd` | `#456596` | `#9fd4e4` |
+| Teal | `#4a9d93` | `#397d77` | `#a9d6c6` |
+| Coral red | `#e4606b` | `#bc4154` | `#f6a7a6` |
+| Orange | `#ee8a4c` | `#c96a35` | `#f8b98a` |
+| Yellow | `#f8cb4c` | `#e59a32` | `#ffe37a` |
+| Plum | `#85468c` | `#5f3266` | `#d9ccd8` |
+| Olive | `#8c9a4a` | `#6d7a35` | `#d5e8b0` |
+| Brown | `#8a5530` | `#6b3f22` | `#c98f5c` |
+| Cream | `#fdf0d2` | `#e6d2a8` | `#fdf6e6` |
 
-- Smooths every piece, then paints it in the Trazo style: uneven edges, tone bands, highlights and a darker colored rim. Small, thin or dark details stay flat.
-- Merges everything into one silhouette, grows a 6 unit white border around it and draws a hard navy shadow (`#1b2040`) offset 4 right and 5 down.
-- Fits the result into the 256 x 256 canvas with a small margin.
-- Outputs fill-only paths (no strokes, filters or gradients), which is what keeps recoloring, PNG export and the React/Vue/Svelte components working.
+Dark marks: `#3d2a22`.
 
-## Errors you may see
+## What the builder does
 
-- `"id" must be kebab-case` / `"category" must be one of` / `"pieces" needs at least one piece`: fix the spec fields.
-- `Invalid color`: use `#rgb` or `#rrggbb`.
-- `Unknown shape`: use one of the shapes above.
-- `Unsupported path command`: only `M L H V C Q Z` are supported. Convert arcs to curves.
-- `Piece N produced an empty shape`: the coordinates are degenerate or fully removed by `hole`.
-- `A sticker with id "..." already exists` (when adding): choose a different id.
+It bends edges, adds the rim and highlights, fits the art to the canvas, then adds the 6 unit white border and the navy shadow. Output is fill-only paths, so recoloring and PNG export keep working.

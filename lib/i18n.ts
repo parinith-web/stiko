@@ -7,6 +7,17 @@ export type Lang = (typeof LANGS)[number][0];
 
 // English text is the key: [Chinese, Japanese]. A missing key falls back to English.
 const DICT: Record<string, readonly [string, string]> = {
+  "Agent skill": ["智能体技能", "エージェントスキル"],
+  "Stiko illustration style": ["Stiko 插画风格", "Stiko イラストスタイル"],
+  "Can't find the sticker you need? Have your agent draw an original Stiko-style SVG and check how it reads at small sizes.": ["找不到想要的贴纸？让你的智能体画一个原创的 Stiko 风格 SVG，并检查小尺寸下的效果。", "欲しいステッカーがない？エージェントにStiko風のオリジナルSVGを描かせて、小さいサイズでの見え方も確認できます。"],
+  "Example prompt": ["示例提示词", "プロンプト例"],
+  "Use {skill} to draw a sleepy fox and check it at 16 px.": ["使用 {skill} 画一只困倦的狐狸，并检查 16 px 下的效果。", "{skill} を使って眠そうなキツネを描き、16 px で確認して。"],
+  "Copy": ["复制", "コピー"],
+  "Copied": ["已复制", "コピー済み"],
+  "Copy failed": ["复制失败", "コピー失敗"],
+  "Copy install command": ["复制安装命令", "インストールコマンドをコピー"],
+  "Copy example prompt": ["复制示例提示词", "プロンプト例をコピー"],
+  "View on GitHub": ["在 GitHub 上查看", "GitHub で見る"],
   "by": ["作者", "制作"],
   "Star": ["加星", "スター"],
   "Star on GitHub": ["在 GitHub 上加星", "GitHub でスター"],

@@ -39,7 +39,6 @@ apple
 pear
 orange
 lemon
-banana
 cherries
 grapes
 watermelon
@@ -59,17 +58,13 @@ blueberries
 kiwi
 mango
 cupcake
-calculator
 globe
 set-square
-coffee-mug
 umbrella
 house-key
 wall-clock
 eyeglasses
-toothbrush
 gift-box
-balloon
 candle
 envelope
 little-house
