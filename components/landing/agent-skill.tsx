@@ -52,7 +52,7 @@ export function AgentSkill() {
   const [before, after] = prompt.split(MENTION);
   return (
     <Dialog.Root>
-      <Dialog.Trigger className="flex h-11 items-center gap-2 rounded-full border-2 border-[#1b2040] bg-white px-4 text-sm font-semibold shadow-[3px_3px_0_#1b2040]">
+      <Dialog.Trigger className="flex h-11 items-center gap-2 rounded-full border-2 border-[#1b2040] bg-white px-4 text-sm font-semibold shadow-[3px_3px_0_#1b2040] transition-colors hover:bg-[#ffd84a] focus-visible:bg-[#ffd84a] active:bg-[#ffd84a] data-[state=open]:bg-[#ffd84a]">
         <svg aria-hidden viewBox="0 0 16 16" className="size-4 fill-none stroke-current" strokeWidth="1.5" strokeLinejoin="round"><path d={PENCIL} /></svg>
         <span className="sr-only sm:not-sr-only">{t("Agent skill")}</span>
       </Dialog.Trigger>
