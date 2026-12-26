@@ -21,7 +21,7 @@ export const siteConfig = {
   name: "Stiko",
   markStroke:
     "M6 22 L11 11 L16 21 L21 9 L26 19",
-  url: "https://stiko.example.com",
+  url: "https://stiko.parrpul.me",
   repo: "parinith-web/stiko",
   github: "https://github.com/parinith-web/stiko",
   npmPackage,

@@ -2,7 +2,7 @@
 
 Die-cut sticker SVGs baked into clean vector paths. Tree-shakeable React, Vue, and Svelte components plus standalone SVG strings.
 
-Browse, recolor, and copy every sticker live at **[stiko.example.com](https://stiko.example.com)**.
+Browse, recolor, and copy every sticker live at **[stiko.parrpul.me](https://stiko.parrpul.me)**.
 
 ## Install
 

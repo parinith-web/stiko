@@ -1,39 +1,89 @@
+English | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
+
 # Stiko
 
-Free die-cut SVG stickers (white border, hard shadow, flat colors) with a scrolling landing page: a searchable, click-to-copy sticker sheet, a one-color tint bar and ZIP downloads. The same artwork ships as a React, Vue, Svelte and plain-SVG package.
+Die-cut stickers for the web. 200+ SVG stickers with white borders, hard shadows and flat colors, in 16 categories: animals, sea life, nature, cats, dogs, fruits & veg, food, school, daily life, music, games, sports, tech, characters, winter, and hearts & symbols. Recolor them live, download SVG/PNG ZIP packs, copy the SVG, or use them as components.
 
-**200+ stickers in 16 categories**: animals, sea life, nature, cats (with emotions), dogs (with emotions), fruits & veg, food, school, daily life, music, games, sports, tech, characters, winter, hearts & symbols.
+**Site:** [stiko.parrpul.me](https://stiko.parrpul.me) · **npm:** [`stiko-stickers`](https://www.npmjs.com/package/stiko-stickers) · **LLMs:** [`llms.txt`](https://stiko.parrpul.me/llms.txt) / [`llms-full.txt`](https://stiko.parrpul.me/llms-full.txt) · GitHub: [parinith-web/stiko](https://github.com/parinith-web/stiko)
 
-## Run it
+## Install
+
 ```bash
+npm i stiko-stickers
+```
+
+```tsx
+import { Dolphin, CatHappy } from "stiko-stickers";
+
+<Dolphin size={64} />
+<CatHappy size={56} color="#ef4444" rotate={-8} />
+```
+
+Use `stiko-stickers/vue` for Vue 3 and Nuxt, `stiko-stickers/svelte` for Svelte 5 and SvelteKit, or `stiko-stickers/svg` for plain SVG strings. Full props and examples are in [packages/stiko/README.md](packages/stiko/README.md).
+
+## Draw with an agent
+
+Install the [Stiko illustration skill](skills/stiko-illustration-style/SKILL.md) in your project to draw original SVG stickers and review them at small sizes.
+
+```bash
+npx skills add parinith-web/stiko --skill stiko-illustration-style
+```
+
+Ask your agent to use `$stiko-illustration-style`. For example, ask it to draw a sleepy fox and check how it reads at 16 px.
+
+## For LLMs
+
+Plain-text docs for AI assistants and agents:
+
+- [`llms.txt`](https://stiko.parrpul.me/llms.txt): a short overview of the project
+- [`llms-full.txt`](https://stiko.parrpul.me/llms-full.txt): the full reference
+
+## What's in this repo
+
+| Path | What it is |
+| --- | --- |
+| `app/`, `components/`, `config/`, `lib/` | The Stiko website, built with Next.js |
+| `packages/stiko/` | The `stiko-stickers` package: sticker catalog, React, Vue and Svelte components, SVG helpers, build script |
+| `skills/` | The illustration skill for agents |
+| `tools/` | Scripts to forge, review and add stickers |
+
+## Run the site locally
+
+Requires Node.js 20.9 or newer and npm.
+
+```bash
+git clone https://github.com/parinith-web/stiko.git
+cd stiko
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # builds packages/stiko, then the site
+npm run dev
 ```
 
-## Make a new sticker
-The repository includes a sticker forge, so people and AI agents can draw new stickers that match the catalog exactly. You describe shapes and colors in a JSON spec; the forge adds the freehand edges, darker rims, highlights, die-cut border and hard shadow.
+Open http://localhost:3000.
+
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Build the package, then the site |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npm run pkg:build` | Build only the package |
+| `npm run pkg:check:svelte` | Build and check every Svelte export |
+
+## Working on the package
+
+Stickers live in `packages/stiko/src/catalog/`, one file per category. To build `packages/stiko/dist`, run `npm run pkg:build`. To publish:
 
 ```bash
-npm run sticker:forge -- skills/stiko-illustration-style/references/examples/smiling-sun.spec.json --out tools/out
-npm run sticker:review -- tools/out/smiling-sun.svg      # 96 / 48 / 32 / 16 px on light and dark
-npm run sticker:add -- tools/out/smiling-sun.entry.json  # append to the catalog
-npm run pkg:build
+cd packages/stiko
+npm publish
 ```
 
-Adding a sticker only appends to the catalog; existing stickers are never rewritten. The full guide for agents is `skills/stiko-illustration-style/SKILL.md`, and the spec format is in `skills/stiko-illustration-style/references/spec-format.md`.
+## Stack
 
-## Recoloring
-Recoloring re-tints a sticker around its main body color and keeps every layer's light/dark relationship, so inner detail survives in one color, including grey and black.
-
-## Package
-`packages/stiko` contains the catalog and the React / Vue / Svelte components. See its README and `packages/stiko/skills/stiko-stickers/SKILL.md` for usage.
-
-## Placeholders to replace
-`config/site.ts` (domain `stiko.example.com`, repo `parinith-web/stiko`, author) and the monogram in `config/brand-mark.ts`.
-
-## Fonts
-Fraunces (display), Figtree (UI) and Patrick Hand (notes), all SIL OFL, bundled in `app/_fonts`.
+Next.js 16, React 19, Tailwind CSS 4, Motion, Radix UI, Vaul.
 
 ## License
-MIT. See `LICENSE`.
+
+MIT. [LICENSE](LICENSE)
+
+Made by [Parinith](https://parrpul.me).
