@@ -31,10 +31,10 @@ export function FinalCta() {
         </h2>
         <p className="relative mx-auto mt-5 max-w-lg text-lg text-white/75">{t("Free to use in personal and commercial work. Add a sticker to your next idea.")}</p>
         <div className="relative mt-9 flex flex-wrap justify-center gap-4">
-          <a href="#sheet" className="rounded-2xl border-2 border-white bg-[#ffd84a] px-7 py-4 font-semibold text-[#1b2040] shadow-[5px_6px_0_#ff5a45]">{t("Browse stickers")}</a>
+          <a href="#sheet" className="rounded-2xl border-2 border-white bg-[#ffd84a] px-7 py-4 font-semibold text-[#1b2040]">{t("Browse stickers")}</a>
           <span className="group relative isolate">
             <span aria-hidden className="pointer-events-none absolute left-1/2 top-0 -ml-6 translate-y-3 scale-50 -rotate-45 opacity-0 transition-all duration-300 ease-[cubic-bezier(.2,1.4,.4,1)] group-hover:-translate-y-8 group-hover:scale-100 group-hover:rotate-0 group-hover:opacity-100 group-has-focus-visible:-translate-y-8 group-has-focus-visible:scale-100 group-has-focus-visible:rotate-0 group-has-focus-visible:opacity-100 motion-reduce:transition-none" dangerouslySetInnerHTML={{ __html: STAR }} />
-            <a href={`https://github.com/${siteConfig.repo}`} className="relative block bg-[#1b2040] rounded-2xl border-2 border-white px-7 py-4 font-semibold shadow-[5px_6px_0_#2f6bff] transition-colors hover:bg-[#ffd84a] hover:text-[#1b2040] focus-visible:bg-[#ffd84a] focus-visible:text-[#1b2040] active:bg-[#ffd84a] active:text-[#1b2040]">{t("Star on GitHub")}</a>
+            <a href={`https://github.com/${siteConfig.repo}`} className="relative block bg-[#1b2040] rounded-2xl border-2 border-white px-7 py-4 font-semibold">{t("Star on GitHub")}</a>
           </span>
         </div>
       </div>
