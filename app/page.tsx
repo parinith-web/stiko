@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function LandingPage() {
   return (
-    <div className="landing relative min-h-dvh">
+    <div className="landing relative min-h-[calc(100dvh/var(--ui-zoom))]">
       <HomeJsonLd />
       <SiteHeader />
       <main>

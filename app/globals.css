@@ -577,3 +577,19 @@ h1, h2, .font-display { font-family: var(--font-display), Georgia, serif; font-o
   .landing-star-pop { animation-name: landing-star-fade; }
 }
 @keyframes landing-star-fade { 0%, 100% { opacity: 0; } 20%, 80% { opacity: 1; } }
+
+/* Desktop is shown at 90%, the same as browser zoom. Phones and tablets stay at 100%.
+   CSS zoom also scales dvh, so full-height boxes divide by --ui-zoom. */
+:root {
+  --ui-zoom: 1;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --ui-zoom: 0.9;
+  }
+
+  html {
+    zoom: var(--ui-zoom);
+  }
+}

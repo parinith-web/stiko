@@ -59,7 +59,7 @@ export function AgentSkill() {
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-[#1b2040]/40" />
         <Dialog.Content className="fixed left-1/2 top-1/2 z-40 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 text-[#1b2040]">
-          <div className="relative max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[2rem] border-2 border-[#1b2040] bg-[#fffaf1] p-5 shadow-[8px_10px_0_#1b2040] [scrollbar-width:thin]">
+          <div className="relative max-h-[calc(100dvh/var(--ui-zoom)-2rem)] overflow-y-auto rounded-[2rem] border-2 border-[#1b2040] bg-[#fffaf1] p-5 shadow-[8px_10px_0_#1b2040] [scrollbar-width:thin]">
             <div className="flex items-center justify-between gap-3">
               <Dialog.Title className="font-display text-2xl font-semibold">{t("Stiko illustration style")}</Dialog.Title>
               <Dialog.Close className="rounded-full border-2 border-[#1b2040] bg-white px-3 py-1 text-sm font-semibold hover:bg-[#ffd84a]">{t("Close")}</Dialog.Close>

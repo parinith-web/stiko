@@ -172,7 +172,7 @@ export function StickerSheet() {
     <section id="sheet" className="mx-auto max-w-[92rem] px-4 pb-10 pt-8 sm:px-6">
       <div className="grid gap-8 lg:grid-cols-[19rem_minmax(0,1fr)] lg:items-start lg:gap-10 xl:grid-cols-[21rem_minmax(0,1fr)]">
         {/* Left: controls (pinned on desktop) */}
-        <aside className="lg:sticky lg:top-6 lg:flex lg:h-[calc(100dvh-3rem)] lg:flex-col lg:overflow-y-auto lg:px-1.5 [scrollbar-width:thin]">
+        <aside className="lg:sticky lg:top-6 lg:flex lg:h-[calc(100dvh/var(--ui-zoom)-3rem)] lg:flex-col lg:overflow-y-auto lg:px-1.5 [scrollbar-width:thin]">
           {/* my-auto centers the panel on tall screens and still lets short ones scroll from the top */}
           <div className="lg:my-auto">
           <p className="inline-block -rotate-2 rounded-full border-2 border-[#1b2040] bg-[#ffd84a] px-3 py-1 text-xs font-bold uppercase tracking-wider shadow-[2px_2px_0_#1b2040]">
